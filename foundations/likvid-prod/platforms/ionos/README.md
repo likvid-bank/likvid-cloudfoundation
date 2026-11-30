@@ -19,3 +19,18 @@ We currently have an IONOS contract no. 34858204
 ## Billing Account
 
 TBD
+
+## Datacenter platform from the hub
+
+`datacenter/` deploys the hub module `ionos/datacenter`: the platform `likvid-ionos`, its landing
+zone and the building block definition that creates a virtual datacenter per project, plus the
+IONOS Cloud users of the project's members. It replaces the `kit/ionos` building blocks and the
+`ionos-cp-workflow.yml` user workaround, which stay until the Likvid Gov Guard tenants on
+`meshcloud-ionos-dev.sovereign` have moved.
+
+Apply it manually with a contract administrator's credentials:
+
+```sh
+export IONOS_USERNAME=... IONOS_PASSWORD=...
+terragrunt apply --working-dir foundations/likvid-prod/platforms/ionos/datacenter
+```
