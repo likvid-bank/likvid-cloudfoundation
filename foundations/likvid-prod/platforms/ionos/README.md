@@ -30,9 +30,11 @@ Cloud users of the project's members. It replaces the `kit/ionos` building block
 `meshcloud-ionos-dev.sovereign` have moved. Unlike them, it keeps its state in the GCS bucket
 of the OTC and STACKIT platforms, not in AWS S3.
 
-Apply it manually with a contract administrator's credentials:
+Apply it manually with an API token of `likvid-api@meshcloud.io`, a contract administrator. The
+building block definition keeps the token, which expires after a year at most, so generate a new
+one and apply again before then:
 
 ```sh
-export IONOS_USERNAME=... IONOS_PASSWORD=...
+export IONOS_TOKEN=$(curl -s -u "likvid-api@meshcloud.io:$IONOS_PASSWORD" "https://api.ionos.com/auth/v1/tokens/generate?ttl=1Y" | jq -r '.token')
 terragrunt apply --working-dir foundations/likvid-prod/platforms/ionos/landingzone
 ```

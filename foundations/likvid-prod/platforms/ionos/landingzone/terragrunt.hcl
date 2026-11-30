@@ -17,8 +17,8 @@ remote_state {
   }
 }
 
-# Needs IONOS_USERNAME and IONOS_PASSWORD of a contract administrator of contract 34858204, which are
-# not GitHub secrets: skip from CI and run manually.
+# Needs IONOS_TOKEN of a contract administrator of contract 34858204, which is no GitHub secret: skip
+# from CI and run manually.
 exclude {
   if      = true
   actions = ["plan", "test"]
@@ -26,9 +26,11 @@ exclude {
 
 inputs = {
   hub = {
-    git_ref   = "2141da818882488cb0fe152c7f456460f047ec35"
+    git_ref   = "e9c51fef23626f519322660340a4dbd76a85673e"
     bbd_draft = true
   }
+
+  ionos_token = get_env("IONOS_TOKEN")
 }
 
 generate "provider" {

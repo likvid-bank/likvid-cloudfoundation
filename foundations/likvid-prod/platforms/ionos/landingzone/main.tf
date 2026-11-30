@@ -15,8 +15,8 @@ module "this" {
   ionos_platform_type        = "IONOS"
   ionos_platform_type_create = false
 
-  # Never delete this user: IONOS keeps a deleted user's email reserved.
-  ionos_service_user_email = "likvid-ionos-platform@meshcloud.io"
+  # A token of likvid-api@meshcloud.io, a contract administrator; see ../README.md for renewing it.
+  ionos_token = var.ionos_token
 }
 
 resource "meshstack_workspace" "this" {
