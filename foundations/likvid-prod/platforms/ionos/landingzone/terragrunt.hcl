@@ -2,8 +2,19 @@ include "common" {
   path = find_in_parent_folders("common.hcl")
 }
 
-include "platform" {
-  path = find_in_parent_folders("platform.hcl")
+# Not `../platform.hcl`: its legacy units keep their state in AWS S3. This one uses the GCS bucket of
+# the OTC and STACKIT platforms.
+remote_state {
+  backend = "gcs"
+  generate = {
+    path      = "backend.tf"
+    if_exists = "overwrite"
+  }
+  config = {
+    skip_bucket_creation = true
+    bucket               = "foundation-likvid-prod-tf-states"
+    prefix               = "platforms/ionos/landingzone"
+  }
 }
 
 # Needs IONOS_USERNAME and IONOS_PASSWORD of a contract administrator of contract 34858204, which are

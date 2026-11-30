@@ -27,7 +27,8 @@ deploys the hub module `ionos/datacenter` into it: the platform `likvid-ionos`, 
 and the building block definition that creates a virtual datacenter per project, plus the IONOS
 Cloud users of the project's members. It replaces the `kit/ionos` building blocks and the
 `ionos-cp-workflow.yml` user workaround, which stay until the Likvid Gov Guard tenants on
-`meshcloud-ionos-dev.sovereign` have moved.
+`meshcloud-ionos-dev.sovereign` have moved. Unlike them, it keeps its state in the GCS bucket of the OTC and
+STACKIT platforms, not in AWS S3.
 
 Apply it manually with a contract administrator's credentials:
 
