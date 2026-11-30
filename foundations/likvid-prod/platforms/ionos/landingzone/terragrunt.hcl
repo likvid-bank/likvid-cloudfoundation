@@ -1,0 +1,35 @@
+include "common" {
+  path = find_in_parent_folders("common.hcl")
+}
+
+include "platform" {
+  path = find_in_parent_folders("platform.hcl")
+}
+
+# Needs IONOS_USERNAME and IONOS_PASSWORD of a contract administrator of contract 34858204, which are
+# not GitHub secrets: skip from CI and run manually.
+exclude {
+  if      = true
+  actions = ["plan", "test"]
+}
+
+inputs = {
+  hub = {
+    git_ref   = "c482a5749df6da28796abef85d0be1aa825e09ef"
+    bbd_draft = true
+  }
+}
+
+generate "provider" {
+  path      = "provider.tf"
+  if_exists = "overwrite"
+  contents  = <<EOT
+# The admin workspace, because this unit creates `ionos-platform`.
+provider "meshstack" {
+  endpoint  = "https://federation.demo.meshcloud.io"
+  workspace = "likvid-cloud"
+}
+
+provider "ionoscloud" {}
+EOT
+}
