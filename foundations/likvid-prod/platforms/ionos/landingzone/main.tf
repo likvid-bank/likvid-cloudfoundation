@@ -4,6 +4,20 @@ module "this" {
   meshstack = {
     owning_workspace_identifier = meshstack_workspace.this.metadata.name
     platform_identifier         = "likvid-ionos"
+
+    # The same as on the OTC and STACKIT landing zones. The policy "Enforce Landing Zone Family
+    # clearance" intersects `LandingZoneFamily` with a project's `LandingZoneClearance`, and both are
+    # single-select, so the two must be equal.
+    tags = {
+      landingzone = {
+        LandingZoneFamily = ["cloud-native"]
+        environment       = ["dev", "qa", "test", "prod"]
+        confidentiality   = ["internal", "public"]
+      }
+      building_block = {
+        LandingZoneClearance = ["cloud-native"]
+      }
+    }
   }
 
   hub = {
