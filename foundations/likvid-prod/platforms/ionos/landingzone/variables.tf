@@ -5,3 +5,9 @@ variable "hub" {
   })
   description = "Hub module coordinates."
 }
+
+variable "ionos_token" {
+  type        = string
+  sensitive   = true
+  description = "IONOS Cloud API token of a contract administrator."
+}
