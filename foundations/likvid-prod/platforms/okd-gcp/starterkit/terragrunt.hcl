@@ -55,14 +55,14 @@ provider "kubernetes" {
 
 provider "meshstack" {
   endpoint  = "https://federation.demo.meshcloud.io"
-  workspace = "likvid-cloud"
+  workspace = "devops-platform"
 }
 EOF
 }
 
 inputs = {
   meshstack = {
-    owning_workspace_identifier = dependency.platform.outputs.owned_by_workspace
+    owning_workspace_identifier = "devops-platform"
   }
 
   hub = include.hub.locals
