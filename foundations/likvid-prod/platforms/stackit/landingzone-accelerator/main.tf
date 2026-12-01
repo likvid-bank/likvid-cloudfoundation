@@ -12,6 +12,13 @@ module "this" {
       { key = "confidentiality", values = ["internal", "public"] },
     ]
     building_block = [{ key = "LandingZoneClearance", values = ["cloud-native"] }]
+    project = [
+      { key = "projectOwner", values = ["Anna Admin"] },
+      { key = "environment", values = ["dev"] },
+      { key = "LandingZoneClearance", values = ["cloud-native"] },
+      { key = "Schutzbedarf", values = ["public"] },
+    ]
+    project_corporate = [{ key = "Schutzbedarf", values = ["internal"] }]
   }
 
   hub = var.hub
