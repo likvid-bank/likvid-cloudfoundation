@@ -15,7 +15,7 @@ include "platform" {
 
 inputs = {
   hub = {
-    git_ref   = "331de038592f273b0d3e55ff04cd6c7601e82a28"
+    git_ref   = "3facf470a2675a0e1de153e8936aa2908f037d1d"
     bbd_draft = true
   }
 
