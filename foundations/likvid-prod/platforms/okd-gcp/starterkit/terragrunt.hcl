@@ -83,10 +83,10 @@ inputs = {
     registry_host  = "default-route-openshift-image-registry.apps.dev.okd.msh.host"
   }
 
-  # "GitHub Repository Creation" of the AKS starter kit (workspace devops-platform), version 6.
+  # "GitHub Repository Creation" of the AKS starter kit (workspace devops-platform), version 8.
   github_repo_definition = {
     uuid         = "1aeeefa8-5919-49d1-ad88-7f0c436c25e9"
-    version_uuid = "8c3b31b7-f938-44b2-a71e-886103e3dedd"
+    version_uuid = "7ae614d6-3fff-477e-a324-0ed45c4f10be"
   }
 
   github_template_repo_path = "likvid-bank/openshift-app-template"
