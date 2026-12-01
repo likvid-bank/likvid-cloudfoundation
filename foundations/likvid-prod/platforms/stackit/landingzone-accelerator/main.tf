@@ -17,7 +17,6 @@ module "this" {
       { key = "LandingZoneClearance", values = ["cloud-native"] },
       { key = "Schutzbedarf", values = ["public"] },
     ]
-    project_corporate     = [{ key = "Schutzbedarf", values = ["internal"] }]
     project_owner_tag_key = "projectOwner"
   }
 
