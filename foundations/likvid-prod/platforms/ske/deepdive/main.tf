@@ -231,7 +231,7 @@ resource "meshstack_building_block" "federation" {
 
     inputs = {
       service_account_email                = { value = jsonencode(local.service_account_email) }
-      federated_building_block_definitions = { value = jsonencode(jsonencode([meshstack_building_block_definition.this.metadata.uuid])) }
+      federated_building_block_definitions = { value = jsonencode(jsonencode([meshstack_building_block_definition.this.metadata.uuid, meshstack_building_block_definition.database.metadata.uuid])) }
     }
   }
 }
