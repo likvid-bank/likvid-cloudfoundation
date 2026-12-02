@@ -6,7 +6,7 @@ locals {
   ske_cluster_name            = "starterkit"
 
   # The building block code, pinned so that every code change becomes a new version.
-  building_block_commit = "0cd061589e5c41cdef78679a31142c152f7c65f2"
+  building_block_commit = "fa91e2331ac454a6318064270ba279aa3b2bbc3e"
 
   landing_zones = {
     dev = {
