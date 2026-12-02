@@ -237,6 +237,13 @@ resource "meshstack_building_block_definition" "this" {
         assignment_type = "SUMMARY"
       }
     }
+
+    # The run orders the Postgres DB block with its API key.
+    permissions = [
+      "BUILDINGBLOCK_LIST",
+      "BUILDINGBLOCK_SAVE",
+      "BUILDINGBLOCK_DELETE",
+    ]
   }
 }
 
