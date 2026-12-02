@@ -105,7 +105,6 @@ resource "meshstack_building_block" "platform" {
           ]
         }
       ])) }
-      additional_federated_building_block_definitions = { value = jsonencode(jsonencode(var.additional_federated_building_block_definitions)) }
 
       approval_policies = { value = jsonencode(jsonencode(local.version_upgrade_gate)) }
       # Application teams move to the new starterkit version only through a reviewed upgrade.
