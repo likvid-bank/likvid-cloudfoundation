@@ -5,8 +5,11 @@ locals {
   ske_project_id              = "47787660-94b9-4fb6-8bf7-53a90c41b26a"
   ske_cluster_name            = "starterkit"
 
+  # Draft version 2 of "Postgres DB", the first that supports the deep-dive landing zones.
+  postgres_definition_version_uuid = "6ba98a62-271c-4332-b624-3947c5a461a6"
+
   # The building block code, pinned so that every code change becomes a new version.
-  building_block_commit = "fa91e2331ac454a6318064270ba279aa3b2bbc3e"
+  building_block_commit = "8600684a5fd11e628abcc35708ae9f88077d9384"
 
   landing_zones = {
     dev = {
@@ -115,9 +118,10 @@ resource "meshstack_building_block_definition" "this" {
   }
 
   version_spec = {
-    draft         = true
-    deletion_mode = "DELETE"
-    runner_ref    = { kind = "meshBuildingBlockRunner", uuid = local.runner_uuid }
+    draft                      = true
+    deletion_mode              = "DELETE"
+    only_apply_once_per_tenant = true
+    runner_ref                 = { kind = "meshBuildingBlockRunner", uuid = local.runner_uuid }
 
     implementation = {
       terraform = {
@@ -140,6 +144,21 @@ resource "meshstack_building_block_definition" "this" {
         display_name    = "Project"
         type            = "STRING"
         assignment_type = "PROJECT_IDENTIFIER"
+      }
+
+      tenant_uuid = {
+        display_name    = "Tenant UUID"
+        description     = "The tenant this block sets up. The Postgres DB block is ordered on it."
+        type            = "STRING"
+        assignment_type = "MESHSTACK_TENANT_UUID"
+      }
+
+      postgres_definition_version_ref = {
+        display_name    = "Postgres DB Version"
+        description     = "Version of the Postgres DB definition that every namespace gets."
+        type            = "CODE"
+        assignment_type = "STATIC"
+        argument        = jsonencode(jsonencode({ uuid = local.postgres_definition_version_uuid }))
       }
 
       landing_zone = {
