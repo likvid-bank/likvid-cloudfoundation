@@ -34,21 +34,9 @@ locals {
   }
 }
 
-resource "meshstack_platform_type" "this" {
-  metadata = {
-    name               = "SKE-DEEPDIVE"
-    owned_by_workspace = local.owning_workspace_identifier
-  }
-
-  spec = {
-    display_name = "SKE (DeepDive)"
-    icon         = trimspace(file("${path.module}/platform-type-icon.txt"))
-  }
-}
-
 resource "meshstack_platform" "this" {
   metadata = {
-    name               = "ske-deepdive"
+    name               = "ske-deep-dive"
     owned_by_workspace = local.owning_workspace_identifier
   }
 
@@ -70,7 +58,7 @@ resource "meshstack_platform" "this" {
 
     config = {
       custom = {
-        platform_type_ref = meshstack_platform_type.this.ref
+        platform_type_ref = { name = "STACKIT" }
         metering = {
           processing = {
             compact_timelines_after_days = 30
@@ -86,7 +74,7 @@ resource "meshstack_landingzone" "this" {
   for_each = local.landing_zones
 
   metadata = {
-    name               = "ske-deepdive-${each.key}"
+    name               = "${meshstack_platform.this.metadata.name}-${each.key}"
     owned_by_workspace = local.owning_workspace_identifier
     tags = {
       environment       = [each.key]
