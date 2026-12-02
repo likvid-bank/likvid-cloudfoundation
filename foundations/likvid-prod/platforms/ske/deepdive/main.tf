@@ -9,7 +9,7 @@ locals {
   postgres_definition_version_uuid = "6ba98a62-271c-4332-b624-3947c5a461a6"
 
   # The building block code, pinned so that every code change becomes a new version.
-  building_block_commit = "8600684a5fd11e628abcc35708ae9f88077d9384"
+  building_block_commit = "96551e4a202a87d9c146b035623ff4a4860ea8e4"
 
   landing_zones = {
     dev = {
