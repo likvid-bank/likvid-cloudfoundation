@@ -13,5 +13,7 @@ output "summary" {
   %{for key, value in var.quotas[var.landing_zone]~}
   | `${key}` | ${value} |
   %{endfor~}
+
+  The building block Postgres DB writes the Secret `postgres` with the database login into it.
   EOT
 }

@@ -20,3 +20,6 @@ provider "kubernetes" {
   client_certificate     = base64decode(one(local.ske_kubeconfig.users).user["client-certificate-data"])
   client_key             = base64decode(one(local.ske_kubeconfig.users).user["client-key-data"])
 }
+
+# Logs in with the run's API key from the environment.
+provider "meshstack" {}

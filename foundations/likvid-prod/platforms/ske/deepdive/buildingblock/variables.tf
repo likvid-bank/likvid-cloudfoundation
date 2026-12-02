@@ -35,3 +35,15 @@ variable "ske_project_id" {
 variable "ske_cluster_name" {
   type = string
 }
+
+variable "tenant_uuid" {
+  type        = string
+  description = "The tenant this block sets up. The Postgres DB block is ordered on it."
+}
+
+variable "postgres_definition_version_ref" {
+  type = object({
+    uuid = string
+  })
+  description = "Version of the Postgres DB definition that every namespace gets."
+}

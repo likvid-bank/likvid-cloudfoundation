@@ -11,5 +11,9 @@ terraform {
       source  = "hashicorp/kubernetes"
       version = ">= 2.36.0, < 3.0.0"
     }
+    meshstack = {
+      source  = "meshcloud/meshstack"
+      version = ">= 0.29.1"
+    }
   }
 }
