@@ -6,6 +6,11 @@ locals {
     user   = "edit"
     reader = "view"
   }
+
+  # A RoleBinding needs at least one subject, so a role without members gets none.
+  role_members = {
+    for role, cluster_role in local.cluster_roles : role => [for user in var.users : user.email if contains(user.roles, role)]
+  }
 }
 
 resource "kubernetes_namespace_v1" "this" {
@@ -31,21 +36,21 @@ resource "kubernetes_resource_quota_v1" "this" {
 }
 
 resource "kubernetes_role_binding_v1" "this" {
-  for_each = local.cluster_roles
+  for_each = { for role, members in local.role_members : role => members if length(members) > 0 }
 
   metadata {
-    name      = each.value
+    name      = local.cluster_roles[each.key]
     namespace = kubernetes_namespace_v1.this.metadata[0].name
   }
 
   role_ref {
     api_group = "rbac.authorization.k8s.io"
     kind      = "ClusterRole"
-    name      = each.value
+    name      = local.cluster_roles[each.key]
   }
 
   dynamic "subject" {
-    for_each = [for user in var.users : user.email if contains(user.roles, each.key)]
+    for_each = each.value
 
     content {
       api_group = "rbac.authorization.k8s.io"
