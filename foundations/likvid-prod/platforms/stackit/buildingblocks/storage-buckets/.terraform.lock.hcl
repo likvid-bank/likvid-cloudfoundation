@@ -2,53 +2,53 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.opentofu.org/meshcloud/meshstack" {
-  version     = "0.27.1"
-  constraints = ">= 0.21.0, >= 0.26.8"
+  version     = "0.29.2"
+  constraints = ">= 0.26.8, >= 0.27.2"
   hashes = [
-    "h1:/bc+5JPtsfKXXYcxH50Kb9LoHCZXFVVXEB+rTnOSzfA=",
-    "h1:HXbQVNjMNYB2WMS+OHJS1fJuY4ZkiIxZlq0zny8Eojs=",
-    "h1:kSjGEuM9xe0gvL4RFaGMGM2B7Y7SNpsy0ZhGO1LV58k=",
-    "h1:mBMmj7YJk7ypgi5XnwDct0kWWkQAlhMsRVDCrbiL35k=",
-    "h1:sT2CZIaYrWNC5D5b9ZHVJBJV+cmrgfDzYaQSaKd1AUs=",
-    "zh:2122e684f44c1bb0cc7047f7c8a258961e0ad0fbfa03a575db7dde3790a6de62",
-    "zh:5fd8c95d6d288c1c4c8b02d9680031beba804a725b0b321e69cb08849e6ac281",
-    "zh:74112a5442c03001f1ee9cad8b123df826114629283a60318c9895bb4ae65b90",
+    "h1:jr1Z4EGqsLy4UKql7qZGDHoZ0b1DlD5gRiWvX2iuZ0A=",
+    "h1:o7ydJ7CD+ra4o7WIf9t14Or6CYz8IU8b+c1q+0wGhYc=",
+    "h1:vjv9Jwj9+pKptT5p9O0gstZtxgbzAerF78BGDSCpJJQ=",
+    "h1:wvc7uGvpW9GAGJu8SFukfkb5oqo7mAsRH/agwrJolI8=",
+    "h1:ymKx+yoPfdszrKIsMBszq/NRWI/KDggt2v6OplFf2nI=",
+    "zh:3e926f59b9a65a4a91a2cf949e9b4a068159d39643c7080a56bd35f72e0d7d4c",
+    "zh:482cffaab0bbe40c9a86132f3aeeebc851f9fca1e9b3ae746a8b6e5e457376cc",
+    "zh:75e32aba0196b25c93af38c2057979f3da30cdc24c509d968dea64a5ceeeb11f",
     "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
-    "zh:a8bd07b767f33809706438e6dcf217d4bad33aebff19db14c764af4636f4ca28",
-    "zh:bbb8821707d13f8f48660321976fdfe2106a96b7fb6abadea7ec32636b2c66cb",
+    "zh:d94c64b76efa7ecb260f94d6b1315359ec707cbc0aee0c981844b1e601fc5a41",
+    "zh:fb8ad1c7f80ba067e47a4e43485d84d2b20e49a0f5856fd7969b2fb0ec4e89c7",
   ]
 }
 
 provider "registry.opentofu.org/stackitcloud/stackit" {
-  version     = "0.116.0"
-  constraints = ">= 0.98.0"
+  version     = "0.123.0"
+  constraints = ">= 0.98.0, < 1.0.0"
   hashes = [
-    "h1:2gXLddhpI04+UF/A9C1sxciui2xjvtpGXcwHD8A9h1M=",
-    "h1:ClRXJ+fOaME51ndlR3ArYIVNEliSf/hFVCrO5Zsn5Nk=",
-    "h1:E/zGaXOseArBTNd293BNimT0Em6UOznMd6/BVYMoZvI=",
-    "h1:EC4TK4Wgd4p/tKIPgRX5GCHsmhxQc8u/b4FJkzsK198=",
-    "h1:IVn+Tc0hFdmrlFUY2aFF8SmXtCuDx0xpgWnMzleU4UI=",
-    "h1:KwIUBHiidQ7W4FoywDW1tCWgGqLiZCKN8/RRpWYlo60=",
-    "h1:NOE5rsvAfApBEq8Oz3qzctCaz+1pmromixsfLSotM8U=",
-    "h1:RazPXts5wLH4XmqwtyrpKurl6lfD+u+febxT+L5LQYc=",
-    "h1:dQYQ9K3jbZOPsf3yRzcN6FEz62mOGhCVsqY79htWr3o=",
-    "h1:ibDYLGx604gRgYAnF0meU3u4jXLrf8o5q38UUc2UDQE=",
-    "h1:kqlT5yQez7108MnnH9RhZsChXdbvxDN9pjQDeNEYq8w=",
-    "h1:kxGaiZjTNbEKoLqeih0C0OTve5bbLK4vCdW+MOyfgHE=",
-    "h1:zE0Aruny2EU5EsiZ/vt5V2QRs89sQEXpuz3V1mBWm7Y=",
-    "zh:0ca656fe0e7a3823e5def05af80f725dbe155ba2d46ba953b50de4291b4aaa84",
+    "h1:7FivqeXEztONxVLtF5aH3au8+Dgr5/CaVyBX/liEcWI=",
+    "h1:8XNMTX5Yg/jlnMYtyMVf6GvhQD6Jl8qeEi09M6G6foE=",
+    "h1:CoEVvtI0scgxjkGVTHx2p1X+m55JU4sA+syFD1cKI9M=",
+    "h1:VNlyovFSHQjIzV2oZeJMJ9E6EZbTPKI3/mX5gn79yu8=",
+    "h1:VreUZdmcyAtiF4X1TGUUP3+r/bbRx9k5T5oFdU2f9Vs=",
+    "h1:ZjvOlGTK27dwydmioZ5MgMMpR/sv9LkYxDoloK2R0bs=",
+    "h1:bKuEPi9YVi6hZUbPOV55j5pI0O8JIC8EGFI8bpWqJ/w=",
+    "h1:dv/LzkjxBPw+ql+IinAdNFqHgcQvAdfvYwiC8BiVQpM=",
+    "h1:noJekD1rPNMgqVVGG4b5YLhN+hbjGFT+BPZVQXuJAYI=",
+    "h1:pKnkA386r9Pr+km8IF2ERxowqipl7P081YrdrOSX2Wg=",
+    "h1:pw3K9icuGbEJ2B4/3bZdLVSPXBwWezvBq0552/SAn8c=",
+    "h1:rr845wtiYON80K8astqwaOLmk2zxpFVvPX+b85H1npA=",
+    "h1:tvVx3vEUGeYxKqBrQPv13S4TwxW+sHw3/C5Y81U12bg=",
     "zh:0dde99e7b343fa01f8eefc378171fb8621bedb20f59157d6cc8e3d46c738105f",
-    "zh:10d88f4780c144356caaf883c94bba9137c1ddefb718ecf7804d32381ce92cc7",
-    "zh:3595a60bc2e40c03692af9f866e8a918296826ad003afc8c35bab05e470f41e2",
-    "zh:4466fbd7b710a4ec6fb2b4e6e801803f421486cb67b2d64dfafe1b3d069c2b95",
-    "zh:62c602d35f82965777d0a04ed1ba380cbe24d25aaf4fca40e8ab159bbb676bc0",
-    "zh:67714f1f1e34e9c3ea84b1847c166013540115b86483bd1a84cefc007cf6e6f0",
-    "zh:73535afb404703d6b7f0d749729484cab24e59064dab4cec5b438b8745163016",
-    "zh:b725899b34e89d0823427beef74af9b9bc1cdbf1adb9ae158d05881d21b7ca10",
-    "zh:bb10945b0822c229c5ee33818f965c53f38edf73080a8f8084e11d3af6a3b943",
-    "zh:c95b6a03c8eb9afdc4f61c097e20c00467488037b8f5e6ca82a6333cc2376685",
-    "zh:ccede93a525c768af556fa8d71eb79ac35f174f84968b1a8976da062d29cd38a",
-    "zh:ec331c72be587ec30d10113614b3540d2200602c9c54b9f1a3f1a980f920f2f9",
-    "zh:f1754a3cf85b2a3d1a900458b02e52bb0c972617f57b133a24342e4811e0068c",
+    "zh:2094c055a08d5a8410af8e15c3ab62a96a670b1c5b15601da57d121abcb1ed85",
+    "zh:47db02a7dbf30f677ac2698de439199120842cc2cc0a9c171057ee6b8c93411e",
+    "zh:4a229dc3da71b82a593d1ebd3ea8cb4eecd8fa6e0d93f9a81202517f904a9d9e",
+    "zh:5bca565e378c18d1f84f7ece5f035bf92302d7f52907f95b4747e496cb316846",
+    "zh:6aac63eef6ceeea767a33015d3acc2a6a7428e1c76d7371e661f558c7660f102",
+    "zh:6d2e83e4ffd1604989a8e237b8dadc1f728fa0c07e17da293cf842abce08b24e",
+    "zh:814f2c81f19b1282483b2070cd781c9aa637c30803e0a7cfe43e8c1e140dd13d",
+    "zh:9246b496dd926a5d6ac8635d22001e53d7f26731fb357555ecf3ef70bdccc958",
+    "zh:a1f7eca57aaac72fe169a9f145a69c54bf68dd4e0780b1b48a70fc6ece8ea30e",
+    "zh:dd18202091f25c865fb4a8ec9eac79caabec780a8f9c3755d4708b58149160a5",
+    "zh:ded56c6cfe77f8d5a97b6c8d2ac8b6023b33e317ee6ee11a33075aad9a9a48a3",
+    "zh:eb65841b275b5dca0c858ba7ba1cd7db0b0f8253e4e99b14f61cdccdeb3da61c",
+    "zh:f13b4e5f7f2810131daed368ee916b0d0a03722d8fb079f80cebef0465f8344f",
   ]
 }
