@@ -83,7 +83,7 @@ jobs:
 
       - name: Report failure to Slack
         if: failure() && github.event_name == 'schedule'
-        uses: slackapi/slack-github-action@af78098f536edbc4de71162a307590698245be95 # v3.0.1
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_URL_OPS_CHANNEL }}
           webhook-type: incoming-webhook
