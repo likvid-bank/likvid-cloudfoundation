@@ -13,11 +13,13 @@ include "platform" {
   path = find_in_parent_folders("platform.hcl")
 }
 
+include "hub" {
+  path   = "../hub.hcl"
+  expose = true
+}
+
 inputs = {
-  hub = {
-    git_ref   = "3facf470a2675a0e1de153e8936aa2908f037d1d"
-    bbd_draft = true
-  }
+  hub = include.hub.locals
 
   otc_access_key = get_env("OTC_ACCESS_KEY")
   otc_secret_key = get_env("OTC_SECRET_KEY")
