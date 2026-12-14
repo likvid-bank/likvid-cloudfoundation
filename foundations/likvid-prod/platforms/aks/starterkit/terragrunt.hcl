@@ -39,7 +39,7 @@ dependency "connector_backplane" {
 
 locals {
   hub = {
-    git_ref   = "e5f7a7302e535eec7203e2fb76c09909d64e3201"
+    git_ref   = "66f91ff9d443ef3ef6d03a4af7013e2adeec05ed"
     bbd_draft = false
   }
 }
