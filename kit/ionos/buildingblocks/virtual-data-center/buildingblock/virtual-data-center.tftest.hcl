@@ -2,7 +2,7 @@
 run "verify" {
   variables {
     aws_account_id = "490004649140"
-    contract_id    = "34858204"
+    contract_id    = "32373825"
     workspace_id   = "ionos"
     project_id     = "testvdc"
     users = [

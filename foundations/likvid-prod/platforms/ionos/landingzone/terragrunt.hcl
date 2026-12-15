@@ -17,7 +17,7 @@ remote_state {
   }
 }
 
-# Needs IONOS_TOKEN of a contract administrator of contract 34858204, which is no GitHub secret: skip
+# Needs IONOS_TOKEN of a contract administrator of contract 32373825 (MESHCLOUD-DEMO), which is no GitHub secret: skip
 # from CI and run manually.
 exclude {
   if      = true
@@ -26,7 +26,7 @@ exclude {
 
 inputs = {
   hub = {
-    git_ref   = "e9c51fef23626f519322660340a4dbd76a85673e"
+    git_ref   = "61ef3d287fbe585757d572615607b61fb09740d6"
     bbd_draft = true
   }
 
