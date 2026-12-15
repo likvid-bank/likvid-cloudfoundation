@@ -23,7 +23,7 @@ generate "provider" {
   if_exists = "overwrite"
   contents  = <<EOF
 provider "ionoscloud" {
-  contract_number = "34858204"
+  contract_number = "32373825"
 }
 EOF
 }
@@ -38,7 +38,7 @@ inputs = {
     { email = "likvid-tom@meshcloud.io", firstname = "Likvid", lastname = "Tom" },
     #{ email = "likvid-anna@meshcloud.io", firstname = "Anna", lastname = "Admin" },
     # outcommented because IONOS takes time when users are deleted until a recreation is possible
-    { email = "fnowarre@meshcloud.io", firstname = "Florian", lastname = "Nowarre" },
-    { email = "ckraus@meshcloud.io", firstname = "Christina", lastname = "Kraus" }
+    # meshcloud staff already have their users in contract 32373825, and the landing zone's building
+    # block adds project members.
   ]
 }

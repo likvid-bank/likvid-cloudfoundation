@@ -29,7 +29,10 @@ module "this" {
   ionos_platform_type        = "IONOS"
   ionos_platform_type_create = false
 
-  # A token of likvid-api@meshcloud.io, a contract administrator; see ../README.md for renewing it.
+  # Contract 32373825 also holds the datacenters of other meshStack instances.
+  ionos_datacenter_name_prefix = "likvid"
+
+  # A token of an administrator of contract 32373825; see ../README.md for renewing it.
   ionos_token = var.ionos_token
 }
 
