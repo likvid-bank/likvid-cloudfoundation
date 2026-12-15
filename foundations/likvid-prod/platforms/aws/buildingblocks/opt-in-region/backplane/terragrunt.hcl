@@ -37,7 +37,7 @@ EOF
 }
 
 terraform {
-  source = "https://github.com/meshcloud/meshstack-hub.git//modules/aws/opt-in-region/backplane?ref=2fbbc17e4cc85f89d16d525c8654b760ebff53fc"
+  source = "https://github.com/meshcloud/meshstack-hub.git//modules/aws/opt-in-region/backplane?ref=e5f7a7302e535eec7203e2fb76c09909d64e3201"
 }
 
 inputs = {

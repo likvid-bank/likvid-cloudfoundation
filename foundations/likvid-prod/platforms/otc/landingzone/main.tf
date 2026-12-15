@@ -3,6 +3,10 @@ module "this" {
 
   meshstack = {
     owning_workspace_identifier = meshstack_workspace.this.metadata.name
+
+    # The provider's default-runner lookup answers 403 to the cloudfoundation key, and could pick
+    # either of the instance's two runners. This is the one the definition already runs on.
+    runner_ref = { kind = "meshBuildingBlockRunner", uuid = "98520496-627d-43e6-82da-ce499179ff3f" }
   }
 
   hub = {

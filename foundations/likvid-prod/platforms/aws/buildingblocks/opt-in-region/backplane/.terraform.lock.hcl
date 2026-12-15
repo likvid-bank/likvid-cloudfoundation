@@ -2,21 +2,28 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.opentofu.org/hashicorp/aws" {
-  version     = "5.77.0"
-  constraints = "5.77.0"
+  version     = "5.100.0"
+  constraints = ">= 5.77.0, < 6.0.0"
   hashes = [
-    "h1:1oG+SX2lnZDITrgMsCUwOzQzBTuxTZxi+DwBgk5ZkGg=",
-    "h1:GdGw34IsLN16EctmE6aldv4vdjlvoHN/LvYbm/yublg=",
-    "h1:TbJe1+3L+j12qq+kGxKsdiNhdo5oU+o0YQOKvaNKA2E=",
-    "zh:5ef59da504f4eaab4f11dd49af84bb638075e620c5f4691334f5c034deb20457",
-    "zh:6f124d622097f0bc445602fbfedd4a08c5baa0470167ce7b1f4b8cddefb413fa",
-    "zh:72742d268d39585eb14d5c4c06515d8bacd72e250888c02f1078a7a10d0e47a3",
-    "zh:89fa2799540640584d6c1909ea92768fb9fa584085176e047c198e708a7246dc",
-    "zh:92f235fda8ce033072a322f0b65e93f9ac269d4600711d7b3dcf5e285dd0ba59",
-    "zh:ac0c95b7ec239c91ded37ff0b7e2faccceca2dfaa0e05fca28a7e9f313b6569b",
-    "zh:c4cd5eca4ae05324a8280c9e23194691a5e03961b619245088d10f93c2746557",
-    "zh:cd47971a213afe6bb731f4b25679c5cb4aaf6e1f1ba8a8c7a11f16c0a24375ca",
-    "zh:cd8961a37bf8e4971d8f11e1c389c458573ae06fd1d0e269aeef9ade1b439fd2",
-    "zh:f2bb8c351811453c2b4ac02de2ee664a1fa9e9316c044dcf0dddd0bcabb8399f",
+    "h1:7/GgVlN+KplSVCuc8qb4ct2R7gotYooPNRd0cnj9GxE=",
+    "h1:BrNG7eFOdRrRRbHdvrTjMJ8X8Oh/tiegURiKf7J2db8=",
+    "h1:C6eM6fGJVktK2M5vH3Yhv5NnqmegcBDY0EuDHhiXoVY=",
+    "h1:C7yD4Be2zhVdjnilsKPfucYAYMG5UCJYuUSoY6FCtGQ=",
+    "h1:H8CH2vfXXP/WQgJw+Qrn72umKs9UlGYQvn+QdnwO8Nc=",
+    "h1:J7L5bgyYNRAbtwAFJl2Lj+IMI2DJTrbbL33PTK4OWVY=",
+    "h1:JJ+EJQ+sIN3XRmNmrSUnUQtR8i3P22z+AbtAf8O/cRE=",
+    "h1:Wm5Ofhc15lX1OMMCt7iDV0NY5FDIouQDjX7I1iab55s=",
+    "h1:crKvBCgX6RlMcE6Ewm8o8YVuIg6mkXqKNgt/kSFYTvQ=",
+    "h1:zef23ac/YWw9O2FepFWRs+my9iWWUkniL4dT4LnCKjU=",
+    "zh:1a41f3ee26720fee7a9a0a361890632a1701b5dc1cf5355dc651ddbe115682ff",
+    "zh:30457f36690c19307921885cc5e72b9dbeba369445815903acd5c39ac0e41e7a",
+    "zh:42c22674d5f23f6309eaf3ac3a4f1f8b66b566c1efe1dcb0dd2fb30c17ce1f78",
+    "zh:4cc271c795ff8ce6479ec2d11a8ba65a0a9ed6331def6693f4b9dccb6e662838",
+    "zh:60932aa376bb8c87cd1971240063d9d38ba6a55502c867fdbb9f5361dc93d003",
+    "zh:864e42784bde77b18393ebfcc0104cea9123da5f4392e8a059789e296952eefa",
+    "zh:9750423138bb01ecaa5cec1a6691664f7783d301fb1628d3b64a231b6b564e0e",
+    "zh:e5d30c4dec271ef9d6fe09f48237ec6cfea1036848f835b4e47f274b48bda5a7",
+    "zh:e62bd314ae97b43d782e0841b13e68a3f8ec85cc762004f973ce5ce7b6cdbfd0",
+    "zh:ea851a3c072528a4445ac6236ba2ce58ffc99ec466019b0bd0e4adde63a248e4",
   ]
 }
