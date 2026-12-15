@@ -35,7 +35,6 @@ inputs = {
   users = [
     #{ email = "bschoor@meshcloud.io", firstname = "Ben", lastname = "Schoor" },
     { email = "likvid-daniela@meshcloud.io", firstname = "Likvid", lastname = "Daniela" },
-    { email = "likvid-tom@meshcloud.io", firstname = "Likvid", lastname = "Tom" },
     #{ email = "likvid-anna@meshcloud.io", firstname = "Anna", lastname = "Admin" },
     # outcommented because IONOS takes time when users are deleted until a recreation is possible
     # meshcloud staff already have their users in contract 32373825, and the landing zone's building
