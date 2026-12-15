@@ -21,7 +21,3 @@ data "meshstack_platforms" "azure" {
 data "meshstack_platforms" "gcp" {
   identifier = "gcp.gcp-meshstack-dev"
 }
-
-data "meshstack_platforms" "ionos" {
-  identifier = "meshcloud-ionos-dev.sovereign"
-}

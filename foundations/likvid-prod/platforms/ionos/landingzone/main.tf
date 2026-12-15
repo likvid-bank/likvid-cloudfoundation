@@ -1,23 +1,8 @@
 module "this" {
-  source = "github.com/meshcloud/meshstack-hub//modules/ionos/datacenter?ref=${var.hub.git_ref}"
+  source = "github.com/meshcloud/meshstack-hub//reference-architectures/ionos-landingzone?ref=${var.hub.git_ref}"
 
   meshstack = {
     owning_workspace_identifier = meshstack_workspace.this.metadata.name
-    platform_identifier         = "likvid-ionos"
-
-    # The same as on the OTC and STACKIT landing zones. The policy "Enforce Landing Zone Family
-    # clearance" intersects `LandingZoneFamily` with a project's `LandingZoneClearance`, and both are
-    # single-select, so the two must be equal.
-    tags = {
-      landingzone = {
-        LandingZoneFamily = ["cloud-native"]
-        environment       = ["dev", "qa", "test", "prod"]
-        confidentiality   = ["internal", "public"]
-      }
-      building_block = {
-        LandingZoneClearance = ["cloud-native"]
-      }
-    }
   }
 
   hub = {
@@ -25,15 +10,59 @@ module "this" {
     bbd_draft = var.hub.bbd_draft
   }
 
-  # The type the existing platform `meshcloud-ionos-dev.sovereign` already uses.
-  ionos_platform_type        = "IONOS"
-  ionos_platform_type_create = false
+  # The provider asserts its own defaults whenever a definition sets no policies, so leaving these out
+  # turns them off on the next apply.
+  approval_policies = {
+    any_input_changes  = true
+    manual_triggers    = true
+    user_input_changes = true
+    version_upgrade    = true
+  }
+}
 
-  # Contract 32373825 also holds the datacenters of other meshStack instances.
-  ionos_datacenter_name_prefix = "likvid"
+resource "meshstack_building_block" "this" {
+  spec = {
+    building_block_definition_version_ref = module.this.building_block_definition.version_ref
 
-  # A token of an administrator of contract 32373825; see ../README.md for renewing it.
-  ionos_token = var.ionos_token
+    display_name = "IONOS Cloud Landing Zone"
+    target_ref   = meshstack_workspace.this.ref
+
+    inputs = {
+      platform_identifier = { value = jsonencode("likvid-ionos") }
+      platform_type       = { value = jsonencode("IONOS") }
+
+      # Without this the architecture creates its own meshLocation and the platform becomes
+      # `likvid-ionos.likvid-ionos` instead of `likvid-ionos.global`.
+      use_global_location = { value = jsonencode(true) }
+
+      # Contract 32373825 (MESHCLOUD-DEMO). It also holds the datacenters of other meshStack
+      # instances, so ours carry the prefix `likvid`.
+      ionos_username         = { value = jsonencode(var.ionos_username) }
+      ionos_location         = { value = jsonencode("de/fra") }
+      datacenter_name_prefix = { value = jsonencode("likvid") }
+
+      ionos_password = { sensitive = {
+        secret_value   = var.ionos_password
+        secret_version = nonsensitive(sha256(var.ionos_password))
+      } }
+
+      ionos_user_force_sec_auth = { value = jsonencode(true) }
+
+      tags = { value = jsonencode(jsonencode({
+        # The same as on the OTC and STACKIT landing zones. The policy "Enforce Landing Zone Family
+        # clearance" intersects `LandingZoneFamily` with a project's `LandingZoneClearance`, and both
+        # are single-select, so the two must be equal.
+        landingzone = [
+          { key = "LandingZoneFamily", values = ["cloud-native"] },
+          { key = "environment", values = ["dev", "qa", "test", "prod"] },
+          { key = "confidentiality", values = ["internal", "public"] },
+        ]
+        building_block = [
+          { key = "LandingZoneClearance", values = ["cloud-native"] },
+        ]
+      })) }
+    }
+  }
 }
 
 resource "meshstack_workspace" "this" {
