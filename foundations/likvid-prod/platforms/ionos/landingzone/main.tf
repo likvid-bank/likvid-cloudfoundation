@@ -28,11 +28,15 @@ resource "meshstack_building_block" "this" {
     target_ref   = meshstack_workspace.this.ref
 
     inputs = {
-      platform_identifier = { value = jsonencode("likvid-ionos") }
-      platform_type       = { value = jsonencode("IONOS") }
+      # Not `likvid-ionos`: meshStack never deletes a platform, and the former one keeps that identifier.
+      platform_identifier = { value = jsonencode("likvid-ionos-cloud") }
+
+      # The type of the former `meshcloud-ionos-dev.sovereign`, which meshPanel cannot delete.
+      platform_type        = { value = jsonencode("IONOS") }
+      platform_type_create = { value = jsonencode(false) }
 
       # Without this the architecture creates its own meshLocation and the platform becomes
-      # `likvid-ionos.likvid-ionos` instead of `likvid-ionos.global`.
+      # `likvid-ionos-cloud.likvid-ionos-cloud` instead of `likvid-ionos-cloud.global`.
       use_global_location = { value = jsonencode(true) }
 
       # Contract 32373825 (MESHCLOUD-DEMO). It also holds the datacenters of other meshStack

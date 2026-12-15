@@ -12,7 +12,7 @@ contract also holds the datacenters of other meshStack instances, so ours carry 
 ## Landing zone from the hub
 
 `landingzone/` orders the hub's reference architecture `ionos-landingzone` in `ionos-platform`. Its
-building block registers the platform `likvid-ionos`, its landing zone and the building block
+building block registers the platform `likvid-ionos-cloud`, its landing zone and the building block
 definition that creates a virtual datacenter per project, plus the IONOS Cloud users of the
 project's members. The state lives in the GCS bucket of the OTC and STACKIT platforms.
 
