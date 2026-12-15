@@ -17,8 +17,8 @@ remote_state {
   }
 }
 
-# Needs IONOS_TOKEN of a contract administrator of contract 32373825 (MESHCLOUD-DEMO), which is no GitHub secret: skip
-# from CI and run manually.
+# Needs IONOS_USERNAME and IONOS_PASSWORD of an administrator of contract 32373825 (MESHCLOUD-DEMO),
+# which are no GitHub secrets: skip from CI and run manually.
 exclude {
   if      = true
   actions = ["plan", "test"]
@@ -26,11 +26,12 @@ exclude {
 
 inputs = {
   hub = {
-    git_ref   = "61ef3d287fbe585757d572615607b61fb09740d6"
+    git_ref   = "22a74823644530b36909fb6a5b5208c379da1e93"
     bbd_draft = true
   }
 
-  ionos_token = get_env("IONOS_TOKEN")
+  ionos_username = get_env("IONOS_USERNAME")
+  ionos_password = get_env("IONOS_PASSWORD")
 }
 
 generate "provider" {
@@ -42,7 +43,5 @@ provider "meshstack" {
   endpoint  = "https://federation.demo.meshcloud.io"
   workspace = "likvid-cloud"
 }
-
-provider "ionoscloud" {}
 EOT
 }

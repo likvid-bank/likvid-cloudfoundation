@@ -21,7 +21,7 @@ const navbar: NavbarConfig = [
       },
       {
         text: "IONOS",
-        link: "/platforms/ionos/bootstrap"
+        link: "/platforms/ionos/"
       },
       {
         text: "STACKIT",
@@ -133,9 +133,7 @@ export const sidebar: SidebarConfig = {
     {
       text: 'Ionos',
       link: '/platforms/ionos/',
-      children: [
-        '/platforms/ionos/bootstrap'
-      ]
+      children: []
     }
   ],
 
