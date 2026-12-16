@@ -26,7 +26,7 @@ exclude {
 
 inputs = {
   hub = {
-    git_ref   = "e3a68685a47fb6124d5363ad2f34ef7612a725a8"
+    git_ref   = "ea47791ffe4d54defa0b53ad37cc18a983dc8e38"
     bbd_draft = true
   }
 
