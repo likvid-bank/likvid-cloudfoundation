@@ -2,19 +2,19 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.opentofu.org/meshcloud/meshstack" {
-  version     = "0.29.1"
-  constraints = ">= 0.28.1"
+  version     = "0.29.3"
+  constraints = ">= 0.28.1, >= 0.29.3"
   hashes = [
-    "h1:01EdoDcnUkr5KA1MlBiKwz+GRPq38vAjGOIeC6eAz7g=",
-    "h1:LR/y3qgONIXfpHyqtjtkpIorpw6XBYJbExe8cFxK+S8=",
-    "h1:UyO2wVFs1ihgtea1b0AxocpTRZbeS4ZAlUjfuxkmJV0=",
-    "h1:VgtC0SOxhg+8T4CP7Ve/lcRV8zWYkaEJ0c7qJ+R0Zxk=",
-    "h1:pFcdGkeFZGfefPt4NU/11r7bbWRs/sqOsmBu7SQ7KnQ=",
-    "zh:13101d2e8eda8ae139fa79f9ce098144273bf03d939496b4994e8f0f5d3bdd76",
-    "zh:1756bee98780e2a6f9a4d361e3e9c98bee4d6086ae643cc676451483359e2701",
-    "zh:57043f325be1d7236904f2fc08e41b00a09d605ad566f063e3ed56ef5b25d43d",
-    "zh:621cb906ea437e8e5e12ec9b7ca527fbe019a8bc4a7be0e4cde5effdf4a25dd6",
+    "h1:KpDg7bOEv7/IPOdQNEba8QHo8Ovldot9/jBOu1ehzDs=",
+    "h1:PVmMaG+ffOK2pjldW91vSoTqBlqaciq5ce5IjtJbxAg=",
+    "h1:Xp1v0bRXvClLHU9sJSKF1aGzWv6lJWaewxYdtK6/kIU=",
+    "h1:YZBBBjnPlu0MQET9sF9CnWn0dg3T515liDxi4yNqvzQ=",
+    "h1:gNA7SMeoDrs74u7cb2j+x7iQxOx+7Ojldl48GlkrdNE=",
+    "zh:40291cdf01a72297c6c907582356649152fe850ec11694acd6879c6068d412c6",
+    "zh:7c4eb02a2d183acf6e6aec97ed2a46a443c884be8a636a0ef9444f470625390b",
+    "zh:82b261deed5535d74088dc6e4b5f40f40b8620511ac07fc3eb60ced9756e42bc",
     "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
-    "zh:b1a5fd2224b91ad43d3374abb15ceef2277989b8c5829bbbbfd257c2028686fc",
+    "zh:d08ab903b48959c211ee18b9677d55c8afae6a937beaaecfdc47c8d0d5508fac",
+    "zh:d82d88755d3239c4082b4026e52c574f9620d43f9bbc40f1cc643824068c7f42",
   ]
 }

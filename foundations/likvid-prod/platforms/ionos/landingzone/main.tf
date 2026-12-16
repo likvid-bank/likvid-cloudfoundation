@@ -52,6 +52,15 @@ resource "meshstack_building_block" "this" {
 
       ionos_user_force_sec_auth = { value = jsonencode(true) }
 
+      # Every service the architecture offers; the labels are its own.
+      services = { value = jsonencode([
+        "Server: VM with SSH access",
+        "Storage Bucket: S3 object storage for the project's members",
+        "PostgreSQL: managed database in the datacenter's network",
+        "Kubernetes: managed cluster with a node pool in the datacenter",
+        "Container Registry: private image registry",
+      ]) }
+
       tags = { value = jsonencode(jsonencode({
         # The same as on the OTC and STACKIT landing zones. The policy "Enforce Landing Zone Family
         # clearance" intersects `LandingZoneFamily` with a project's `LandingZoneClearance`, and both
