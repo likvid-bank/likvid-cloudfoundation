@@ -122,9 +122,7 @@ resource "meshstack_tag_definition" "workspace_expiry" {
   }
 }
 
-# The module mints the `ADM_` API key the definitions authenticate with itself, in its own backplane,
-# and names it after `display_name` — so each flavour gets its own key, expiring on the module's
-# rotation schedule. Nothing here has to supply a credential.
+# The module mints each flavour's `ADM_` API key in its own backplane, named after `display_name`.
 module "controltower_demo_alz" {
   for_each = local.controltower_demo_alz
 
