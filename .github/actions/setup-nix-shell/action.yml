@@ -8,7 +8,7 @@ outputs: {}
 runs:
   using: "composite"
   steps:
-    - uses: nixbuild/nix-quick-install-action@2c9db80fb984ceb1bcaa77cdda3fdf8cfba92035 # v34
+    - uses: nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9 # v36
       with:
         # gh actions runners have 16 GiB of memory by default, we happily trade some of that for a significant speedup
         # of nix install (empirically this cut install times from from 75s to 30s when introduced)
