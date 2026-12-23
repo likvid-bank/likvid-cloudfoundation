@@ -58,6 +58,7 @@
           python3 # the hub e2e modules probe deployed app endpoints with a python script
           gnused # sed acts inconsistently on macOS, so we always use GNU sed
           jq
+          shellcheck
           pre-commit
         ];
 

@@ -1,9 +1,7 @@
 repos:
   - repo: https://github.com/antonbabenko/pre-commit-terraform
-    rev: v1.105.0
+    rev: v1.110.0
     hooks:
-      - id: terraform_fmt
-      - id: terragrunt_fmt
       - id: terragrunt_providers_lock
         stages:
           - manual # note: this step is very expensive, so you need to invoke it explicitly via `--hook-stage manual`
@@ -106,7 +104,34 @@ repos:
           - --args=--ignore-path "foundations/likvid-prod/platforms/aks/aks-app-template"
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0  # Use the ref you want to point at
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
         exclude: "^compliance/"
+      - id: end-of-file-fixer
+        exclude: "^compliance/"
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        exclude: "^compliance/"
+      - id: check-merge-conflict
+      - id: check-added-large-files
+
+  - repo: local
+    hooks:
+      - id: tofu-fmt
+        name: tofu fmt
+        entry: tofu fmt
+        language: system
+        files: \.(tf|tofu|tfvars|tftest\.hcl)$
+      - id: terragrunt-hcl-fmt
+        name: terragrunt hcl fmt
+        entry: terragrunt hcl fmt --log-level warn
+        language: system
+        files: \.hcl$
+        exclude: \.terraform\.lock\.hcl$
+        pass_filenames: false
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types: [shell]
