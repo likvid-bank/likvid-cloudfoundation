@@ -24,26 +24,27 @@ EOF
 
 read -r -s -p "New token (hidden): " token
 echo
-token=$(printf '%s' "$token" | tr -d '[:space:]')
-[[ $token == glsa_* ]] || { echo "This is no Grafana service account token (glsa_…)." >&2; exit 1; }
+token=$(printf '%s' "${token}" | tr -d '[:space:]')
+[[ ${token} == glsa_* ]] || { echo "This is no Grafana service account token (glsa_…)." >&2; exit 1; }
 
-status=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $token" "$api?date=$(date -d yesterday +%F)")
-[ "$status" = 200 ] || { echo "The Consumption API rejected the token with HTTP $status." >&2; exit 1; }
+yesterday=$(date -d yesterday +%F)
+status=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${token}" "${api}?date=${yesterday}")
+[[ "${status}" = 200 ]] || { echo "The Consumption API rejected the token with HTTP ${status}." >&2; exit 1; }
 echo "The Consumption API accepts the token."
 
-if ! kubectl --context "$context" get namespace "$namespace" >/dev/null 2>&1; then
+if ! kubectl --context "${context}" get namespace "${namespace}" >/dev/null 2>&1; then
   cat >&2 <<EOF
-No access to namespace $namespace with kubectl context $context. Fetch it with:
+No access to namespace ${namespace} with kubectl context ${context}. Fetch it with:
   stackit config set --project-id 47787660-94b9-4fb6-8bf7-53a90c41b26a && stackit ske kubeconfig create starterkit --login -y
 EOF
   exit 1
 fi
 
-kubectl --context "$context" -n "$namespace" create secret generic "$secret" \
-  --from-literal=TCLOUD_API_TOKEN="$token" --dry-run=client -o yaml |
-  kubectl --context "$context" -n "$namespace" apply -f -
+kubectl --context "${context}" -n "${namespace}" create secret generic "${secret}" \
+  --from-literal=TCLOUD_API_TOKEN="${token}" --dry-run=client -o yaml |
+  kubectl --context "${context}" -n "${namespace}" apply -f -
 
 echo
 echo "Check it with a run right away:"
-echo "  kubectl --context $context -n $namespace create job --from=cronjob/mesh-metering-tcloud mesh-metering-tcloud-manual"
-echo "  kubectl --context $context -n $namespace logs -f job/mesh-metering-tcloud-manual"
+echo "  kubectl --context ${context} -n ${namespace} create job --from=cronjob/mesh-metering-tcloud mesh-metering-tcloud-manual"
+echo "  kubectl --context ${context} -n ${namespace} logs -f job/mesh-metering-tcloud-manual"
