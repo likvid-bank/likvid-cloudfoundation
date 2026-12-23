@@ -15,94 +15,6 @@ repos:
         args:
           - --args=--config=__GIT_WORKING_DIR__/.tflint.hcl # share a single tflint config file for all modules
 
-      # tfupdate hooks for aligning terraform and provider versions
-      # aligning versions helps build performance becuase there's less providers to download/cache across all our modules
-      - id: tfupdate
-        name: tfupdate terraform
-        args:
-          - --args=terraform
-          - --args=--version ">= 1.0"
-          # this module declares `>= 1.12.0` on purpose; the repo-wide floor would lower it
-          - --args=--ignore-path "foundations/likvid-prod/platforms/aks/aks-app-template"
-
-      - id: tfupdate
-        name: tfupdate hashicorp/time
-        args:
-          - --args=provider hashicorp/time
-          - --args=--version "0.14.1"
-          - --args=--ignore-path "kit/.*/buildingblocks/.*"
-          - --args=--ignore-path "kit/.*/demos/.*"
-
-      # azurerm, aws and integrations/github are deliberately behind latest. Each is at least one major
-      # version back (azurerm 5.x, aws 6.x, github 6.x), and crossing a major means breaking changes
-      # across live Azure and AWS infrastructure. Those are their own plan-verified migrations, not a
-      # version-alignment sweep.
-      - id: tfupdate
-        name: tfupdate hashicorp/azurerm
-        args:
-          - --args=provider hashicorp/azurerm
-          - --args=--version "3.116.0"
-          - --args=--ignore-path "kit/.*/buildingblocks/.*"
-          - --args=--ignore-path "kit/.*/demos/.*"
-          - --args=--ignore-path "kit/azure/meshplatform-au"
-          - --args=--ignore-path "kit/azure/landingzones/au-cloud-native"
-          - --args=--ignore-path "kit/azure/bootstrap"
-          # this module declares `~> 4.0` on purpose; the repo-wide pin would drag it back a major
-          - --args=--ignore-path "foundations/likvid-prod/platforms/aks/meshstack/platform"
-
-      - id: tfupdate
-        name: tfupdate hashicorp/azuread
-        args:
-          - --args=provider hashicorp/azuread
-          - --args=--version "3.9.0"
-          - --args=--ignore-path "kit/.*/buildingblocks/.*"
-          - --args=--ignore-path "kit/.*/demos/.*"
-          - --args=--ignore-path "kit/azure/meshplatform-au"
-
-
-      - id: tfupdate
-        name: tfupdate hashicorp/aws
-        args:
-          - --args=provider hashicorp/aws
-          - --args=--version "5.65.0"
-          - --args=--ignore-path "kit/.*/buildingblocks/.*"
-          - --args=--ignore-path "kit/.*/demos/.*"
-
-      - id: tfupdate
-        name: tfupdate hashicorp/random
-        args:
-          - --args=provider hashicorp/random
-          - --args=--version "3.9.0"
-          - --args=--ignore-path "kit/.*/buildingblocks/.*"
-          - --args=--ignore-path "kit/.*/demos/.*"
-
-      - id: tfupdate
-        name: tfupdate hashicorp/null
-        args:
-          - --args=provider hashicorp/null
-          - --args=--version "3.3.1"
-          - --args=--ignore-path "kit/.*/buildingblocks/.*"
-          - --args=--ignore-path "kit/.*/demos/.*"
-
-      - id: tfupdate
-        name: tfupdate hashicorp/local
-        args:
-          - --args=provider hashicorp/local
-          - --args=--version "2.9.0"
-          - --args=--ignore-path "kit/.*/buildingblocks/.*"
-          - --args=--ignore-path "kit/.*/demos/.*"
-
-
-      - id: tfupdate
-        name: tfupdate integrations/github
-        args:
-          - --args=provider integrations/github
-          - --args=--version "5.42.0"
-          - --args=--ignore-path "kit/.*/buildingblocks/.*"
-          - --args=--ignore-path "kit/.*/demos/.*"
-          # this module declares `>= 6.0.0` on purpose; the repo-wide pin would drag it back a major
-          - --args=--ignore-path "foundations/likvid-prod/platforms/aks/aks-app-template"
-
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -118,6 +30,90 @@ repos:
 
   - repo: local
     hooks:
+      # tfupdate aligns terraform and provider versions, so fewer providers are downloaded and cached
+      # across our modules. It runs on the whole repo because its --ignore-path patterns match paths
+      # relative to the directory it gets.
+      - id: tfupdate-terraform
+        name: tfupdate terraform
+        # aks-app-template declares `>= 1.12.0` on purpose; the repo-wide floor would lower it
+        entry: >-
+          tfupdate terraform --version ">= 1.0" --recursive
+          --ignore-path "foundations/likvid-prod/platforms/aks/aks-app-template" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
+      - id: tfupdate-time
+        name: tfupdate hashicorp/time
+        entry: tfupdate provider hashicorp/time --version "0.14.1" --recursive --ignore-path "kit/.*/buildingblocks/.*" --ignore-path "kit/.*/demos/.*" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
+      # azurerm, aws and integrations/github are deliberately behind latest. Each is at least one major
+      # version back (azurerm 5.x, aws 6.x, github 6.x), and crossing a major means breaking changes
+      # across live Azure and AWS infrastructure. Those are their own plan-verified migrations, not a
+      # version-alignment sweep.
+      - id: tfupdate-azurerm
+        name: tfupdate hashicorp/azurerm
+        # aks/meshstack/platform declares `~> 4.0` on purpose; the repo-wide pin would drag it back a major
+        entry: >-
+          tfupdate provider hashicorp/azurerm --version "3.116.0" --recursive --ignore-path "kit/.*/buildingblocks/.*" --ignore-path "kit/.*/demos/.*"
+          --ignore-path "kit/azure/meshplatform-au"
+          --ignore-path "kit/azure/landingzones/au-cloud-native"
+          --ignore-path "kit/azure/bootstrap"
+          --ignore-path "foundations/likvid-prod/platforms/aks/meshstack/platform" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
+      - id: tfupdate-azuread
+        name: tfupdate hashicorp/azuread
+        entry: >-
+          tfupdate provider hashicorp/azuread --version "3.9.0" --recursive --ignore-path "kit/.*/buildingblocks/.*" --ignore-path "kit/.*/demos/.*"
+          --ignore-path "kit/azure/meshplatform-au" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
+      - id: tfupdate-aws
+        name: tfupdate hashicorp/aws
+        entry: tfupdate provider hashicorp/aws --version "5.65.0" --recursive --ignore-path "kit/.*/buildingblocks/.*" --ignore-path "kit/.*/demos/.*" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
+      - id: tfupdate-random
+        name: tfupdate hashicorp/random
+        entry: tfupdate provider hashicorp/random --version "3.9.0" --recursive --ignore-path "kit/.*/buildingblocks/.*" --ignore-path "kit/.*/demos/.*" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
+      - id: tfupdate-null
+        name: tfupdate hashicorp/null
+        entry: tfupdate provider hashicorp/null --version "3.3.1" --recursive --ignore-path "kit/.*/buildingblocks/.*" --ignore-path "kit/.*/demos/.*" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
+      - id: tfupdate-local
+        name: tfupdate hashicorp/local
+        entry: tfupdate provider hashicorp/local --version "2.9.0" --recursive --ignore-path "kit/.*/buildingblocks/.*" --ignore-path "kit/.*/demos/.*" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
+      - id: tfupdate-github
+        name: tfupdate integrations/github
+        # aks-app-template declares `>= 6.0.0` on purpose; the repo-wide pin would drag it back a major
+        entry: >-
+          tfupdate provider integrations/github --version "5.42.0" --recursive --ignore-path "kit/.*/buildingblocks/.*" --ignore-path "kit/.*/demos/.*"
+          --ignore-path "foundations/likvid-prod/platforms/aks/aks-app-template" .
+        language: system
+        files: \.tf$
+        pass_filenames: false
+
       - id: tofu-fmt
         name: tofu fmt
         entry: tofu fmt
