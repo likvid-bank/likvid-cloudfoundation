@@ -18,5 +18,10 @@ jobs:
       - name: Setup environment
         uses: ./.github/actions/setup-nix-shell
 
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+
       - name: pre-commit hooks
         run: pre-commit run --all-files --show-diff-on-failure
