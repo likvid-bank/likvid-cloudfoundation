@@ -30,4 +30,3 @@ resource "azurerm_storage_container" "tfstates" {
   storage_account_name  = azurerm_storage_account.tfstates.name
   container_access_type = "private"
 }
-

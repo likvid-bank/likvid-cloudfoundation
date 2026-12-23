@@ -28,4 +28,3 @@ We maintain all terraform states of deployed building blocks in a central storag
 
 EOF
 }
-

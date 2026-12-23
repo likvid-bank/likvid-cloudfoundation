@@ -61,4 +61,3 @@ module "policy_container_platform_prod" {
     parent_scope_resource_id  = azurerm_management_group.container_platform.id
   }
 }
-

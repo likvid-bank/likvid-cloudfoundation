@@ -121,4 +121,3 @@ No modules.
 | <a name="output_hub_vnet_id"></a> [hub\_vnet\_id](#output\_hub\_vnet\_id) | Hub VNet id |
 | <a name="output_network_admins_azuread_group_id"></a> [network\_admins\_azuread\_group\_id](#output\_network\_admins\_azuread\_group\_id) | n/a |
 <!-- END_TF_DOCS -->
-

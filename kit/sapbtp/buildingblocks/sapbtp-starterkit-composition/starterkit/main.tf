@@ -129,4 +129,3 @@ resource "meshstack_building_block" "subaccount_prod" {
     }
   }
 }
-

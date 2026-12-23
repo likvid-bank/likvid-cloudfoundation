@@ -60,4 +60,3 @@ resource "azurerm_role_assignment" "ghaction_tfstate" {
   principal_id = azurerm_user_assigned_identity.ghactions.principal_id
   scope        = azurerm_storage_container.tfstates.resource_manager_id
 }
-
