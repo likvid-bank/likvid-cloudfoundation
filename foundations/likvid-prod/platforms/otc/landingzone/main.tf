@@ -3,6 +3,10 @@ module "this" {
 
   meshstack = {
     owning_workspace_identifier = meshstack_workspace.this.metadata.name
+
+    # The provider's default-runner lookup answers 403 to the cloudfoundation key, and could pick
+    # either of the instance's two runners. This is the one the definition already runs on.
+    runner_ref = { kind = "meshBuildingBlockRunner", uuid = "98520496-627d-43e6-82da-ce499179ff3f" }
   }
 
   hub = {
@@ -52,7 +56,7 @@ resource "meshstack_building_block" "this" {
       identity_provider = { value = jsonencode(jsonencode({
         protocol          = "oidc"
         name              = "likvid-entra"
-        email_attribute   = "email"
+        email_attribute   = "upn"
         oidc_provider_url = "https://login.microsoftonline.com/5f0e994b-6436-4f58-be96-4dc7bebff827/v2.0"
         oidc_client_id    = "7d1e2d5e-e2ef-4aef-a11b-5c6f1371c179"
       })) }
@@ -112,8 +116,8 @@ resource "meshstack_building_block" "this" {
     prevent_destroy = true
 
     postcondition {
-      condition     = self.status.status == "SUCCEEDED"
-      error_message = "Building block ${self.metadata.uuid} is ${self.status.status}, not SUCCEEDED. See its run in meshPanel."
+      condition     = self.status.succeeded
+      error_message = "Building block ${self.metadata.uuid} did not succeed: health status ${self.status.health_status}, action ${self.status.action}. See its run in meshPanel."
     }
   }
 }

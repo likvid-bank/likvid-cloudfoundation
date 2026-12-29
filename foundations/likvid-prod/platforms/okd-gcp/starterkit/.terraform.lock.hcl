@@ -60,19 +60,19 @@ provider "registry.opentofu.org/integrations/github" {
 }
 
 provider "registry.opentofu.org/meshcloud/meshstack" {
-  version     = "0.27.1"
-  constraints = ">= 0.24.0, >= 0.25.2, >= 0.26.8"
+  version     = "0.29.1"
+  constraints = ">= 0.24.0, >= 0.26.8, >= 0.27.0"
   hashes = [
-    "h1:/bc+5JPtsfKXXYcxH50Kb9LoHCZXFVVXEB+rTnOSzfA=",
-    "h1:HXbQVNjMNYB2WMS+OHJS1fJuY4ZkiIxZlq0zny8Eojs=",
-    "h1:kSjGEuM9xe0gvL4RFaGMGM2B7Y7SNpsy0ZhGO1LV58k=",
-    "h1:mBMmj7YJk7ypgi5XnwDct0kWWkQAlhMsRVDCrbiL35k=",
-    "h1:sT2CZIaYrWNC5D5b9ZHVJBJV+cmrgfDzYaQSaKd1AUs=",
-    "zh:2122e684f44c1bb0cc7047f7c8a258961e0ad0fbfa03a575db7dde3790a6de62",
-    "zh:5fd8c95d6d288c1c4c8b02d9680031beba804a725b0b321e69cb08849e6ac281",
-    "zh:74112a5442c03001f1ee9cad8b123df826114629283a60318c9895bb4ae65b90",
+    "h1:01EdoDcnUkr5KA1MlBiKwz+GRPq38vAjGOIeC6eAz7g=",
+    "h1:LR/y3qgONIXfpHyqtjtkpIorpw6XBYJbExe8cFxK+S8=",
+    "h1:UyO2wVFs1ihgtea1b0AxocpTRZbeS4ZAlUjfuxkmJV0=",
+    "h1:VgtC0SOxhg+8T4CP7Ve/lcRV8zWYkaEJ0c7qJ+R0Zxk=",
+    "h1:pFcdGkeFZGfefPt4NU/11r7bbWRs/sqOsmBu7SQ7KnQ=",
+    "zh:13101d2e8eda8ae139fa79f9ce098144273bf03d939496b4994e8f0f5d3bdd76",
+    "zh:1756bee98780e2a6f9a4d361e3e9c98bee4d6086ae643cc676451483359e2701",
+    "zh:57043f325be1d7236904f2fc08e41b00a09d605ad566f063e3ed56ef5b25d43d",
+    "zh:621cb906ea437e8e5e12ec9b7ca527fbe019a8bc4a7be0e4cde5effdf4a25dd6",
     "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
-    "zh:a8bd07b767f33809706438e6dcf217d4bad33aebff19db14c764af4636f4ca28",
-    "zh:bbb8821707d13f8f48660321976fdfe2106a96b7fb6abadea7ec32636b2c66cb",
+    "zh:b1a5fd2224b91ad43d3374abb15ceef2277989b8c5829bbbbfd257c2028686fc",
   ]
 }

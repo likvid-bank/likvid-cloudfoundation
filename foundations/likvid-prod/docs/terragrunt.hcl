@@ -43,12 +43,6 @@ inputs = {
       config     = local.aws_backend_config
     },
     {
-      prefix     = "platforms/ionos",
-      backend    = "s3",
-      key_prefix = "platforms/ionos/"
-      config     = local.aws_backend_config
-    },
-    {
       prefix     = "platforms/stackit",
       backend    = "s3",
       key_prefix = "platforms/stackit/"

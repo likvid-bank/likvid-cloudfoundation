@@ -31,4 +31,3 @@ variable "workflow_branch" {
   description = "The name of the branch in which the workflow files live."
   type        = string
 }
-

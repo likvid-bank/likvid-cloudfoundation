@@ -37,7 +37,7 @@ EOF
 }
 
 terraform {
-  source = "https://github.com/meshcloud/meshstack-hub.git//modules/aws/budget-alert/backplane?ref=5868eeeb7c48fdbda139ec0127e0cb6547f73361"
+  source = "https://github.com/meshcloud/meshstack-hub.git//modules/aws/budget-alert/backplane?ref=e5f7a7302e535eec7203e2fb76c09909d64e3201"
 }
 
 inputs = {

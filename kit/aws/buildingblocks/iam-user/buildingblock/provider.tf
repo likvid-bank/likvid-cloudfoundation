@@ -13,4 +13,3 @@ provider "aws" {
     role_arn = "arn:aws:iam::${var.account_id}:role/LikvidBuildingBlockServiceRole" # Must match what's configured in automation backend
   }
 }
-

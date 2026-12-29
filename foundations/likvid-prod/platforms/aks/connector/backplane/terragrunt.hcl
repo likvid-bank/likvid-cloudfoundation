@@ -52,7 +52,7 @@ generate "provider" {
 }
 
 terraform {
-  source = "git::https://github.com/meshcloud/meshstack-hub.git//modules/aks/github-connector/backplane?ref=281007cc070cf6f088a325de30c34f3ec0e45b24"
+  source = "git::https://github.com/meshcloud/meshstack-hub.git//modules/aks/github-connector/backplane?ref=e5f7a7302e535eec7203e2fb76c09909d64e3201"
 }
 
 inputs = {

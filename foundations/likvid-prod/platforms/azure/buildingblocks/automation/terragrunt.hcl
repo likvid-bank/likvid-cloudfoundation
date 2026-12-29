@@ -40,5 +40,3 @@ inputs = {
   scope                  = dependency.organization-hierarchy.outputs.landingzones_id
 
 }
-
-

@@ -15,9 +15,7 @@ include "platform" {
 
 inputs = {
   hub = {
-    git_ref = "4026c3edc64707a52f7e974e2b9a4a603cdaae4a"
-    # Other workspaces, such as `devops-platform`, may order only released versions of the service
-    # account and federation definitions.
+    git_ref   = "1ca52a664d669d70767b0384bb80ede89cdae09b"
     bbd_draft = false
   }
 

@@ -10,6 +10,9 @@ module "this" {
     bbd_draft = var.hub.bbd_draft
   }
 
+  # The SKE platform in devops-platform orders the service account definitions across workspaces.
+  release_service_account_bbds = true
+
   # The provider asserts its own defaults whenever a definition sets no policies, so leaving these out
   # turns them off on the next apply. A changed static input, such as `hub`, reruns the block, which
   # only `any_input_changes` gates.
@@ -19,26 +22,29 @@ module "this" {
     user_input_changes = true
     version_upgrade    = true
   }
-
-  # This platform is really used, so it takes the plain identifier and keeps its destroy guards.
-  playground_mode = false
 }
 
 resource "meshstack_building_block" "this" {
   spec = {
     building_block_definition_version_ref = module.this.building_block_definition.version_ref
 
-    display_name = "STACKIT Landing Zone"
+    display_name = "STACKIT Landing Zone likvid-stackit"
     target_ref   = meshstack_workspace.this.ref
 
     inputs = {
       platform_identifier = { value = jsonencode("likvid-stackit") }
+
+      # This platform is really used, so it takes the plain identifier and keeps its destroy guards.
+      playground_mode = { value = jsonencode(false) }
 
       # Without this the architecture creates its own meshLocation and the platform becomes
       # `likvid-stackit.likvid-stackit` instead of `likvid-stackit.global`.
       use_global_location = { value = jsonencode(true) }
 
       stackit_org = { value = jsonencode("05d7eb3f-f875-4bcd-ad0d-a07d62787f21") }
+
+      # The organization also serves the other meshStacks of meshcloud.
+      root_folder_name = { value = jsonencode("meshstack-demo") }
 
       # A mailbox rather than the deploying service account, which is why that account has to be an
       # organization owner. STACKIT applies the owner at creation only, so changing this value leaves
@@ -57,24 +63,13 @@ resource "meshstack_building_block" "this" {
         building_block = [
           { key = "LandingZoneClearance", values = ["cloud-native"] },
         ]
-
-        # Tags for the meshProjects the STACKIT Project Starterkit creates. `LandingZoneClearance` and
-        # `Schutzbedarf` are mandatory on this instance and have no default, so a starterkit that
-        # passes no tags cannot create a project at all.
-        project = [
-          { key = "LandingZoneClearance", values = ["cloud-native"] },
-          { key = "Schutzbedarf", values = ["internal"] },
-          { key = "environment", values = ["dev"] },
-          { key = "ResponsibilityLevel", values = ["Cloud Pro"] },
-        ]
-        project_owner_tag_key = "projectOwner"
       })) }
 
       # Literal JSON, because jsonencode() escapes `&` (meshcloud/terraform-provider-meshstack#363).
       topology = { value = "[\"sandbox\",\"hub&spoke\"]" }
 
-      # Setting this creates the second landing zone `likvid-stackit-networked` plus the self-service
-      # `STACKIT Network` building block. The seven existing tenants keep the unnetworked variant.
+      # Setting this creates the second landing zone `likvid-stackit-spoke` plus the self-service
+      # `STACKIT Network` building block.
       network = { value = jsonencode(jsonencode({
         # `10.1.255.0/24` sits inside the range of the live area `meshcloud-test`, which is harmless
         # only while the two areas are never connected. `10.20.0.0/16` with transfer `10.21.255.0/24`
@@ -105,8 +100,8 @@ resource "meshstack_building_block" "this" {
     prevent_destroy = true
 
     postcondition {
-      condition     = self.status.status == "SUCCEEDED"
-      error_message = "Building block ${self.metadata.uuid} is ${self.status.status}, not SUCCEEDED. See its run in meshPanel."
+      condition     = self.status.succeeded
+      error_message = "Building block ${self.metadata.uuid} did not succeed: health status ${self.status.health_status}, action ${self.status.action}. See its run in meshPanel."
     }
   }
 }

@@ -12,7 +12,7 @@ dependency "organization" {
 }
 
 terraform {
-  source = "https://github.com/meshcloud/meshstack-hub.git//modules/aws/agentic-coding-sandbox/backplane/landingzone?ref=d709611025f677071308e6d0798bfbe6a47a1321"
+  source = "https://github.com/meshcloud/meshstack-hub.git//modules/aws/agentic-coding-sandbox/backplane/landingzone?ref=e5f7a7302e535eec7203e2fb76c09909d64e3201"
 }
 
 generate "provider" {

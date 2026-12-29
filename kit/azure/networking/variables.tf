@@ -182,4 +182,3 @@ variable "firewall_nat_rules" {
   }))
   default = []
 }
-

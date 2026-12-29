@@ -121,4 +121,3 @@ It provides pre-configured foundations for serverless services, streamlining dev
 |   **Securing all endpoints of your application**    |                  |                  |        x       |
 |                **Operating system**                 |                  |                  |        x       |
 |                **Network controls**                 |                  |                  |        x       |
-

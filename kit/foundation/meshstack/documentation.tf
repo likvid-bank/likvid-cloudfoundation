@@ -129,7 +129,6 @@ locals {
     cloud_foundation   = terraform_data.meshobjects_import["workspaces/cloud-foundation.yml"].output
     sap_core_platform  = terraform_data.meshobjects_import["workspaces/sap-core-platform.yml"].output
     devops_platform    = terraform_data.meshobjects_import["workspaces/devops-platform.yml"].output
-    likvid_gov_guard   = terraform_data.meshobjects_import["workspaces/likvid-govguard.yml"].output
   }
 }
 
@@ -143,7 +142,6 @@ locals {
     md_workspace_cloud_foundation   = "[${local.workspaces.cloud_foundation.spec.displayName}](${var.meshpanel_base_url}/#/w/${local.workspaces.cloud_foundation.metadata.name})",
     md_workspace_sap_core_platform  = "[${local.workspaces.sap_core_platform.spec.displayName}](${var.meshpanel_base_url}/#/w/${local.workspaces.sap_core_platform.metadata.name})",
     md_workspace_devops_platform    = "[${local.workspaces.devops_platform.spec.displayName}](${var.meshpanel_base_url}/#/w/${local.workspaces.devops_platform.metadata.name})",
-    md_workspace_likvid_gov_guard   = "[${local.workspaces.likvid_gov_guard.spec.displayName}](${var.meshpanel_base_url}/#/w/${local.workspaces.likvid_gov_guard.metadata.name})",
 
     md_project_sap_core_platform = "[${meshstack_project.sap_core_platform.spec.display_name}](${var.meshpanel_base_url}/#/w/${meshstack_project.sap_core_platform.metadata.owned_by_workspace}/p/${meshstack_project.sap_core_platform.metadata.name})",
 
@@ -183,20 +181,6 @@ locals {
     platformDefinitions_sap_core_platform_spec_documentation_url            = local.customPlatformDefinitions.sap-core-platform.spec.documentation-url,
     platformDefinitions_sap_core_platform_spec_web_console_url              = local.customPlatformDefinitions.sap-core-platform.spec.web-console-url,
 
-    # IONOS Custom Platform
-    meshobjects_import_workspaces_ionos_yml_output_spec_displayName = terraform_data.meshobjects_import["workspaces/likvid-govguard.yml"].output.spec.displayName,
-
-    meshstack_project_likvid_gov_guard_dev_spec_display_name  = meshstack_project.likvid_gov_guard_dev.spec.display_name,
-    meshstack_project_likvid_gov_guard_prod_spec_display_name = meshstack_project.likvid_gov_guard_prod.spec.display_name,
-
-    buildingBlockDefinitions_ionos_virtual_datacenter_repository_spec_displayName = local.buildingBlockDefinitions.ionos-virtual-data-center.spec.displayName,
-    landingZones_ionos_dev_spec_displayName                                       = local.landingZones.ionos-dev.spec.displayName,
-    landingZones_ionos_prod_spec_displayName                                      = local.landingZones.ionos-prod.spec.displayName,
-    platformDefinitions_ionos_spec_displayName                                    = local.customPlatformDefinitions.ionos.spec.displayName,
-    platformDefinitions_ionos_spec_description                                    = local.customPlatformDefinitions.ionos.spec.description,
-    platformDefinitions_ionos_spec_support_url                                    = local.customPlatformDefinitions.ionos.spec.support-url,
-    platformDefinitions_ionos_spec_documentation_url                              = local.customPlatformDefinitions.ionos.spec.documentation-url,
-    platformDefinitions_ionos_spec_web_console_url                                = local.customPlatformDefinitions.ionos.spec.web-console-url,
 
     # Quickstart AWS
     #

@@ -53,4 +53,3 @@ The following Entra ID groups control access and are used to implement [Privileg
 
 EOF
 }
-
