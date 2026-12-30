@@ -1,5 +1,7 @@
 # One tenant per landing zone, so applying this unit runs the compartment building block in each of
 # them. Long-lived, to give smoke tests of later service building blocks a tenant to order on.
+# The landing zones come from meshstack_building_block.this, so a first apply needs
+# `-target=meshstack_building_block.this` before the rest.
 
 data "meshstack_landingzone" "this" {
   for_each = toset(["cloud-native", "sandbox"])
@@ -7,8 +9,6 @@ data "meshstack_landingzone" "this" {
   metadata = {
     name = "likvid-oci-${each.key}"
   }
-
-  depends_on = [meshstack_building_block.this]
 }
 
 resource "meshstack_project" "e2e" {
