@@ -62,6 +62,13 @@ resource "meshstack_building_block" "this" {
 
       audit_retention_days = { value = jsonencode(365) }
 
+      # Enterprise application "OCI Cloud SSO" in the meshcloud Entra ID tenant, set up by hand like
+      # the one of the T Cloud Public landing zone. It sends the email as NameID.
+      identity_provider = { value = jsonencode(jsonencode({
+        name              = "Azure AD SSO"
+        saml_metadata_url = "https://login.microsoftonline.com/5f0e994b-6436-4f58-be96-4dc7bebff827/federationmetadata/2007-06/federationmetadata.xml?appid=0e0776b2-f594-49cd-896f-d75b12b99256"
+      })) }
+
       tags = { value = jsonencode(jsonencode({
         # The policy "Enforce Landing Zone Family clearance" intersects `LandingZoneFamily` with a
         # project's `LandingZoneClearance`, and both are single-select, so the two must be equal.
